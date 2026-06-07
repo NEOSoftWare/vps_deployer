@@ -1,0 +1,38 @@
+# Зависимости и артефакты сборки — пересоздаются внутри образа
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+
+# Runtime-данные (sqlite-том, кэш storage)
+/.docker/data
+/storage/db
+/storage/logs/*
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/pail
+/storage/*.key
+
+# VCS / IDE / служебное
+/.git
+/.github
+/.idea
+/.vscode
+/.zed
+/.fleet
+/.nova
+.DS_Store
+Thumbs.db
+
+# Тесты и отчёты
+/tests
+/.phpunit.cache
+.phpunit.result.cache
+phpunit.xml
+
+# Прочее
+*.log
+/auth.json
+README.md

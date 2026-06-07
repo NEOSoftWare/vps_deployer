@@ -1,0 +1,39 @@
+# Локальная разработка. Весь код монтируется с хоста (bind-mount), зависимости
+# и БД ставятся/мигрируются автоматически в entrypoint при первом старте.
+services:
+  deployer_app:
+    build:
+      context: .
+    container_name: deployer_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      # артефакты, которые не нужно держать на хосте (ставятся внутри контейнера)
+      - vendor:/app/vendor
+      - node_modules:/app/node_modules
+      - build:/app/public/build
+      # общий с deployer-хостом каталог с lock/log файлами серверов
+      - ../tenant:/tenant
+    ports:
+      - "6100:80"     # nginx (панель)
+      - "5173:5173"   # vite dev server (HMR)
+    depends_on:
+      deployer_redis:
+        condition: service_healthy
+
+  deployer_redis:
+    image: redis:7.4.0-alpine
+    container_name: deployer_redis
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  vendor:
+  node_modules:
+  build:
